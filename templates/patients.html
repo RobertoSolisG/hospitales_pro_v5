@@ -1,0 +1,30 @@
+<!-- templates/patients.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Pacientes</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="post" action="/patients/create" class="row g-2">
+      <div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre" required></div>
+      <div class="col-md-2"><input class="form-control" name="edad" type="number" placeholder="Edad" required></div>
+      <div class="col-md-4"><input class="form-control" name="diagnostico" placeholder="Diagnóstico" required></div>
+      <div class="col-md-2"><button class="btn btn-success">Agregar paciente</button></div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Nombre</th><th>Edad</th><th>Diagnóstico</th><th>Fecha Ingreso</th></tr></thead>
+<tbody>
+{% for p in patients %}
+  <tr>
+    <td>{{p.id}}</td>
+    <td>{{p.nombre}}</td>
+    <td>{{p.edad}}</td>
+    <td>{{p.diagnostico}}</td>
+    <td>{{p.fecha_ingreso}}</td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

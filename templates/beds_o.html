@@ -1,0 +1,17 @@
+<!-- templates/beds.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Camas</title>
+</head>
+<body>
+    <h1>Lista de Camas</h1>
+    <ul>
+        {% for bed in beds %}
+            <li>{{ bed.numero }} - {{ bed.tipo }} - Ocupada: {{ bed.ocupada }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>

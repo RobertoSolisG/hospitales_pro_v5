@@ -1,0 +1,32 @@
+<!-- templates/admissions.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admisiones</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="post" action="/admissions/create" class="row g-2">
+      <div class="col-md-2"><input class="form-control" name="patient_id" type="number" placeholder="ID Paciente" required></div>
+      <div class="col-md-2"><input class="form-control" name="bed_id" type="number" placeholder="ID Cama" required></div>
+      <div class="col-md-2"><input class="form-control" name="surgery_id" type="number" placeholder="ID Cirugía"></div>
+      <div class="col-md-3"><input class="form-control" name="fecha_alta" type="datetime-local" placeholder="Fecha Alta"></div>
+      <div class="col-md-2"><button class="btn btn-success">Agregar admisión</button></div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>ID Paciente</th><th>ID Cama</th><th>ID Cirugía</th><th>Fecha Ingreso</th><th>Fecha Alta</th></tr></thead>
+<tbody>
+{% for a in admissions %}
+  <tr>
+    <td>{{a.id}}</td>
+    <td>{{a.patient_id}}</td>
+    <td>{{a.bed_id}}</td>
+    <td>{{a.surgery_id or ''}}</td>
+    <td>{{a.fecha_ingreso}}</td>
+    <td>{{a.fecha_alta or ''}}</td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

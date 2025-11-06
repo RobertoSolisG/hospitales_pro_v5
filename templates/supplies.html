@@ -1,0 +1,31 @@
+<!-- templates/supplies.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Insumos Médicos</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="post" action="/supplies/create" class="row g-2">
+      <div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre (ej. Guantes)" required></div>
+      <div class="col-md-2"><input class="form-control" name="tipo" placeholder="Tipo (ej. Protección)" required></div>
+      <div class="col-md-2"><input class="form-control" name="cantidad" type="number" placeholder="Cantidad" required></div>
+      <div class="col-md-2"><input class="form-control" name="quirófano_id" type="number" placeholder="ID Quirófano"></div>
+      <div class="col-md-2"><button class="btn btn-success">Agregar insumo</button></div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Cantidad</th><th>ID Quirófano</th></tr></thead>
+<tbody>
+{% for s in supplies %}
+  <tr>
+    <td>{{s.id}}</td>
+    <td>{{s.nombre}}</td>
+    <td>{{s.tipo}}</td>
+    <td>{{s.cantidad}}</td>
+    <td>{{s.quirófano_id or ''}}</td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

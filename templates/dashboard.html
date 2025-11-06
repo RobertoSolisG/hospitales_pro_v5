@@ -1,0 +1,63 @@
+<!-- templates/dashboard.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard - Gestión Hospitalaria</h2>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Pacientes</h5>
+        <p class="card-text">Gestionar pacientes del hospital.</p>
+        <a href="/patients" class="btn btn-primary">Ver Pacientes</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Camas</h5>
+        <p class="card-text">Administrar camas disponibles.</p>
+        <a href="/beds" class="btn btn-primary">Ver Camas</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Quirófanos</h5>
+        <p class="card-text">Controlar quirófanos.</p>
+        <a href="/operating_rooms" class="btn btn-primary">Ver Quirófanos</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Admisiones</h5>
+        <p class="card-text">Manejar admisiones hospitalarias.</p>
+        <a href="/admissions" class="btn btn-primary">Ver Admisiones</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Insumos</h5>
+        <p class="card-text">Gestionar insumos médicos.</p>
+        <a href="/supplies" class="btn btn-primary">Ver Insumos</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Cirugías</h5>
+        <p class="card-text">Ver cirugías programadas.</p>
+        <a href="/surgeries" class="btn btn-primary">Ver Cirugías</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

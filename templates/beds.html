@@ -1,0 +1,28 @@
+<!-- templates/beds.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Camas</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="post" action="/beds/create" class="row g-2">
+      <div class="col-md-3"><input class="form-control" name="numero" placeholder="Número (ej. 101)" required></div>
+      <div class="col-md-3"><input class="form-control" name="tipo" placeholder="Tipo (ej. Individual)"></div>
+      <div class="col-md-2"><button class="btn btn-success">Agregar cama</button></div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped">
+<thead><tr><th>ID</th><th>Número</th><th>Tipo</th><th>Ocupada</th></tr></thead>
+<tbody>
+{% for b in beds %}
+  <tr>
+    <td>{{b.id}}</td>
+    <td>{{b.numero}}</td>
+    <td>{{b.tipo or ''}}</td>
+    <td>{{'Sí' if b.ocupada else 'No'}}</td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
